@@ -39,7 +39,7 @@ repolens/.venv/bin/python -m repolens.cli --help
 
 ## Configuration
 
-All settings are optional environment variables. Without a model key, RepoLens runs in a built-in offline mode.
+Settings are environment variables. You can run the dashboard on your own computer without any of these. Without a model key, RepoLens uses fixed rules, code search and git statistics, with no AI-written answers.
 
 | Variable | Purpose |
 | --- | --- |
@@ -47,5 +47,11 @@ All settings are optional environment variables. Without a model key, RepoLens r
 | `REPOLENS_LLM_PROVIDER` | Choose the provider: `anthropic`, `gemini`, `groq`, `openrouter`, `openai` or `ollama` |
 | `REPOLENS_MODEL` | Override the default model (required for `openrouter` and `openai`) |
 | `GITHUB_TOKEN` | Access the GitHub API, for example to review pull requests |
+
+AI providers have not been tested with real keys yet. Run `llm-check` to test yours:
+
+```bash
+repolens/.venv/bin/python -m repolens.cli llm-check
+```
 
 See `config.py` for the rest. Never commit keys to the repository.
