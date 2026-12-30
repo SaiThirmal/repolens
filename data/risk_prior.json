@@ -1,0 +1,202 @@
+{
+ "meta": {
+  "trained": "2026-10-24",
+  "repos": [
+   "Textualize-rich",
+   "axios-axios",
+   "encode-httpx",
+   "expressjs-express",
+   "gin-gonic-gin",
+   "gorilla-mux",
+   "pallets-click",
+   "pallets-flask",
+   "pallets-jinja",
+   "pallets-werkzeug",
+   "psf-requests",
+   "sinatra-sinatra",
+   "spf13-cobra",
+   "spf13-viper",
+   "tiangolo-fastapi",
+   "tj-commander.js"
+  ],
+  "horizon_days": 90,
+  "leave_one_repo_out": [
+   {
+    "repo": "expressjs-express",
+    "model_auc": 0.923,
+    "baseline_auc": 0.745,
+    "bug_fix_rate": 0.011
+   },
+   {
+    "repo": "pallets-click",
+    "model_auc": 0.852,
+    "baseline_auc": 0.712,
+    "bug_fix_rate": 0.096
+   },
+   {
+    "repo": "pallets-flask",
+    "model_auc": 0.821,
+    "baseline_auc": 0.701,
+    "bug_fix_rate": 0.062
+   },
+   {
+    "repo": "spf13-cobra",
+    "model_auc": 0.796,
+    "baseline_auc": 0.654,
+    "bug_fix_rate": 0.095
+   },
+   {
+    "repo": "Textualize-rich",
+    "model_auc": 0.917,
+    "baseline_auc": 0.681,
+    "bug_fix_rate": 0.026
+   },
+   {
+    "repo": "axios-axios",
+    "model_auc": 0.813,
+    "baseline_auc": 0.715,
+    "bug_fix_rate": 0.153
+   },
+   {
+    "repo": "encode-httpx",
+    "model_auc": 0.821,
+    "baseline_auc": 0.772,
+    "bug_fix_rate": 0.045
+   },
+   {
+    "repo": "gin-gonic-gin",
+    "model_auc": 0.864,
+    "baseline_auc": 0.756,
+    "bug_fix_rate": 0.052
+   },
+   {
+    "repo": "pallets-jinja",
+    "model_auc": 0.762,
+    "baseline_auc": 0.607,
+    "bug_fix_rate": 0.053
+   },
+   {
+    "repo": "pallets-werkzeug",
+    "model_auc": 0.84,
+    "baseline_auc": 0.746,
+    "bug_fix_rate": 0.027
+   },
+   {
+    "repo": "psf-requests",
+    "model_auc": 0.694,
+    "baseline_auc": 0.564,
+    "bug_fix_rate": 0.085
+   },
+   {
+    "repo": "sinatra-sinatra",
+    "model_auc": 0.826,
+    "baseline_auc": 0.708,
+    "bug_fix_rate": 0.019
+   },
+   {
+    "repo": "spf13-viper",
+    "model_auc": 0.864,
+    "baseline_auc": 0.764,
+    "bug_fix_rate": 0.053
+   },
+   {
+    "repo": "tiangolo-fastapi",
+    "model_auc": 0.698,
+    "baseline_auc": 0.678,
+    "bug_fix_rate": 0.096
+   },
+   {
+    "repo": "tj-commander.js",
+    "model_auc": 0.794,
+    "baseline_auc": 0.688,
+    "bug_fix_rate": 0.017
+   }
+  ],
+  "mean_auc": 0.819,
+  "mean_baseline_auc": 0.699,
+  "mean_top10_lift": 4.64,
+  "mean_baseline_top10_lift": 4.05,
+  "repos_beaten": 15,
+  "repos_tested": 15
+ },
+ "model": {
+  "features": [
+   "commits_30d",
+   "commits_90d",
+   "commits_365d",
+   "commits_all",
+   "fixes_180d",
+   "fixes_all",
+   "fix_share",
+   "churn_90d",
+   "authors_all",
+   "authors_90d",
+   "top_share",
+   "age",
+   "idle",
+   "spread",
+   "size",
+   "since_fix",
+   "per_commit"
+  ],
+  "mean": [
+   0.19363037221910495,
+   0.45432508730440535,
+   1.16355498470534,
+   2.468399279761136,
+   0.20984456417822828,
+   1.0398646525832425,
+   0.14428310440133568,
+   1.1094773913096065,
+   1.6626422676928703,
+   0.3514440282077772,
+   0.6609237691984298,
+   6.7482853549067165,
+   4.919322072196239,
+   1.6319692643341797,
+   3.844643523037385,
+   6.331699784170617,
+   2.753588558630334
+  ],
+  "std": [
+   0.45526532585220436,
+   0.7125771012052111,
+   1.0920757085494517,
+   1.300347358192056,
+   0.4566807152450733,
+   1.0573155847300613,
+   0.17070213162578293,
+   1.7028007923346709,
+   0.9229676759317995,
+   0.5166011178623049,
+   0.28670915668016017,
+   1.0547711568794182,
+   1.652418448484272,
+   0.4502323530789778,
+   1.9297892465441944,
+   1.4629849051825148,
+   0.876790267363436
+  ],
+  "weights": [
+   0.05189535781317863,
+   0.03906589700528022,
+   0.2877137037083519,
+   0.5190903499313944,
+   -0.007197828878370011,
+   0.34309547391533984,
+   0.06200125997149874,
+   -0.05437334930415243,
+   -0.24687347528604728,
+   0.09639229489058376,
+   -0.31110683462085553,
+   -0.4265603748238872,
+   -0.11206815175624966,
+   -0.12376507102533252,
+   0.10833550291426011,
+   -0.03616093862663528,
+   0.18327017086549113
+  ],
+  "bias": -2.6313949340193528,
+  "trained_on": 17415
+ }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepoLens</title>
+  <meta name="description" content="Where a codebase is fragile: hotspots, files that change together, ownership and AI-assisted review, built from git history.">
+  <link rel="preload" href="/static/vendor/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Crect width=%2712%27 height=%2712%27 rx=%272%27 fill=%27%2313242c%27/%3E%3Crect x=%271.5%27 y=%271.5%27 width=%275%27 height=%275%27 fill=%27%23bc3a2e%27/%3E%3Crect x=%277%27 y=%271.5%27 width=%273.5%27 height=%272.2%27 fill=%27%23ebbe5b%27/%3E%3Crect x=%277%27 y=%274.3%27 width=%273.5%27 height=%272.2%27 fill=%27%23f1e7b8%27/%3E%3Crect x=%271.5%27 y=%277.5%27 width=%279%27 height=%273%27 fill=%27%23de7f34%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#/">RepoLens</a>
+    <div class="repo-switch only-repo">
+      <label class="sr" for="switch">Repository</label>
+      <select id="switch" class="select"></select>
+    </div>
+    <nav class="nav only-repo" id="nav" aria-label="Sections"></nav>
+    <div class="tools">
+      <div class="only-repo search-wrap">
+        <label class="sr" for="q">Search files and people</label>
+        <input id="q" class="search" type="search" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" placeholder="Search  ( / )" autocomplete="off">
+        <div class="suggest" id="suggest" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <button class="btn quiet" id="shortcuts-open" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button>
+      <button class="btn quiet" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+    </div>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <div class="sr" id="status" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px">RepoLens needs JavaScript to draw its charts.</p></noscript>
+  <div class="tip" id="tip" aria-hidden="true"></div>
+  <script src="/static/vendor/d3.min.js"></script>
+  <dialog id="shortcuts" aria-labelledby="sc-h">
+    <h2 id="sc-h">Keyboard shortcuts</h2>
+    <dl class="keys">
+      <dt><kbd>/</kbd></dt><dd>Search files and people</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this list</dd>
+      <dt><kbd>Arrow keys</kbd></dt><dd>Move between tiles on the risk map, or between search results</dd>
+      <dt><kbd>Enter</kbd></dt><dd>Open the selected tile or result</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close search or this list</dd>
+    </dl>
+    <button class="btn" id="shortcuts-close" type="button">Close</button>
+  </dialog>
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
